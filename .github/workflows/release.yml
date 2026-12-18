@@ -1,0 +1,69 @@
+name: Release
+
+# Pushing a tag like v0.1.0 builds the package and publishes it.
+# Where it goes depends on the repository variable RELEASE_TARGET
+# (Settings → Secrets and variables → Actions → Variables):
+#   - RELEASE_TARGET = pypi      → pypi.org
+#   - RELEASE_TARGET = testpypi  → test.pypi.org
+# If the variable is missing, it publishes to TestPyPI, never to PyPI.
+# Both indexes use trusted publishing (no tokens are stored).
+
+on:
+  push:
+    tags: ["v*"]
+
+# Least privilege: jobs that publish ask for id-token themselves.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Check the tag matches the package version
+        run: |
+          pkg="$(uv run --no-project python -c "import re;print(re.search(r'__version__ = \"(.+?)\"', open('src/injester/_meta.py').read()).group(1))")"
+          tag="${GITHUB_REF_NAME#v}"
+          echo "package=$pkg tag=$tag"
+          test "$pkg" = "$tag"
+      - run: uv build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  publish-testpypi:
+    needs: build
+    if: vars.RELEASE_TARGET != 'pypi'
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/injester
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  publish-pypi:
+    needs: build
+    if: vars.RELEASE_TARGET == 'pypi'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/injester
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+out/
+# Local project target for testing in this repo
+injester.toml
+
+# Private notes (never committed)
+*.local.md
+
+# Agent skill installs and local agent settings (not part of inJester)
+.agents/
+.claude/
+skills-lock.json
+
+# Test coverage output
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

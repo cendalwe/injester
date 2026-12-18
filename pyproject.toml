@@ -1,0 +1,93 @@
+[project]
+name = "injester"
+dynamic = ["version", "readme"]
+description = "Ingest anything: scrape, fetch and search online data into usable files."
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "inJester contributors" }]
+keywords = ["cli", "scraping", "api", "data", "csv", "ingestion"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.7",
+    "platformdirs>=4.2",
+    "httpx>=0.29.0",
+    "rapidfuzz>=3.14.5",
+    "prompt-toolkit>=3.0.53",
+    "tomli>=2 ; python_full_version < '3.11'",
+    "lxml>=6.2.1",
+    "python-dotenv>=1.2.4",
+    "curl-cffi>=0.17",  # fetch level 3: requests that look like Chrome
+]
+
+[project.optional-dependencies]
+# JavaScript pages and fetch levels 4-5; install with `injester setup browser`.
+browser = ["scrapling[fetchers]>=0.5"]
+# Hand magnet links to your own qBittorrent (Web UI); install with `injester setup torrent`.
+torrent = ["qbittorrent-api>=2024.1"]
+
+[project.scripts]
+injester = "injester.cli.app:main"
+
+[project.urls]
+Homepage = "https://injester.dev"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling>=1.26", "hatch-fancy-pypi-readme>=24.1"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/injester/_meta.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/injester"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Argument", "typer.Option"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/docs/assets", "/.github"]
+
+# The README in git uses repo-relative paths (they work on GitHub whether the repo
+# is private or public). PyPI can't resolve those, so the package gets absolute ones.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '"\.\./\.\./actions/'
+replacement = '"https://github.com/cendalwe/injester/actions/'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(src|srcset)="(?!https?://)([^"]+)"'
+replacement = '\1="https://raw.githubusercontent.com/cendalwe/injester/main/\2"'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = 'href="(?!https?://|#)([^"]+)"'
+replacement = 'href="https://github.com/cendalwe/injester/blob/main/\1"'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|#)([^)]+)\)'
+replacement = '](https://github.com/cendalwe/injester/blob/main/\1)'

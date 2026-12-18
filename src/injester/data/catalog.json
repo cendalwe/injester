@@ -1,0 +1,3251 @@
+{
+ "version": "2026-12-18-public-apis",
+ "note": "Hand-checked seed: the first three sources, aggregators, free finance providers, classic datasets and the public-apis list (PA0029, read live). Codes are permanent.",
+ "sources": [
+  {
+   "code": "PA0001",
+   "id": "worldbank",
+   "name": "World Bank Indicators",
+   "category": "Open Data / Economics",
+   "auth": "none",
+   "base_url": "https://api.worldbank.org/v2",
+   "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+   "description": "World Development Indicators for every country and region, yearly.",
+   "routes": {
+    "gdp": {
+     "title": "GDP (current US$) by country",
+     "description": "Gross domestic product in current US dollars, by country and year.",
+     "path": "/country/all/indicator/NY.GDP.MKTP.CD",
+     "params": {
+      "format": "json",
+      "per_page": 20000,
+      "date": "2000:2025"
+     },
+     "records": "1",
+     "paginate": {
+      "type": "page",
+      "param": "page",
+      "pages": "0.pages"
+     },
+     "tags": [
+      "gdp",
+      "gross domestic product",
+      "economy",
+      "national accounts",
+      "output"
+     ]
+    },
+    "gdp-per-capita": {
+     "title": "GDP per capita (current US$)",
+     "description": "GDP divided by midyear population, current US dollars, by country and year.",
+     "path": "/country/all/indicator/NY.GDP.PCAP.CD",
+     "params": {
+      "format": "json",
+      "per_page": 20000,
+      "date": "2000:2025"
+     },
+     "records": "1",
+     "paginate": {
+      "type": "page",
+      "param": "page",
+      "pages": "0.pages"
+     },
+     "tags": [
+      "gdp",
+      "per capita",
+      "income",
+      "economy"
+     ]
+    },
+    "gdp-growth": {
+     "title": "GDP growth (annual %)",
+     "description": "Annual percentage growth rate of GDP at constant prices, by country.",
+     "path": "/country/all/indicator/NY.GDP.MKTP.KD.ZG",
+     "params": {
+      "format": "json",
+      "per_page": 20000,
+      "date": "2000:2025"
+     },
+     "records": "1",
+     "paginate": {
+      "type": "page",
+      "param": "page",
+      "pages": "0.pages"
+     },
+     "tags": [
+      "gdp",
+      "growth",
+      "economy",
+      "real gdp"
+     ]
+    },
+    "population": {
+     "title": "Population, total",
+     "description": "Total midyear population by country and year.",
+     "path": "/country/all/indicator/SP.POP.TOTL",
+     "params": {
+      "format": "json",
+      "per_page": 20000,
+      "date": "2000:2025"
+     },
+     "records": "1",
+     "paginate": {
+      "type": "page",
+      "param": "page",
+      "pages": "0.pages"
+     },
+     "tags": [
+      "population",
+      "demographics",
+      "people"
+     ]
+    },
+    "inflation": {
+     "title": "Inflation, consumer prices (annual %)",
+     "description": "Annual change in consumer prices by country.",
+     "path": "/country/all/indicator/FP.CPI.TOTL.ZG",
+     "params": {
+      "format": "json",
+      "per_page": 20000,
+      "date": "2000:2025"
+     },
+     "records": "1",
+     "paginate": {
+      "type": "page",
+      "param": "page",
+      "pages": "0.pages"
+     },
+     "tags": [
+      "inflation",
+      "cpi",
+      "prices",
+      "economy"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0002",
+   "id": "imf-datamapper",
+   "name": "IMF DataMapper",
+   "category": "Open Data / Economics",
+   "auth": "none",
+   "base_url": "https://www.imf.org/external/datamapper/api/v1",
+   "docs": "https://www.imf.org/external/datamapper/api/help",
+   "description": "IMF World Economic Outlook series, including projections, by country and year.",
+   "routes": {
+    "real-gdp-growth": {
+     "title": "Real GDP growth (annual %)",
+     "description": "IMF World Economic Outlook real GDP growth, history and projections.",
+     "path": "/NGDP_RPCH",
+     "params": {},
+     "records": "values.NGDP_RPCH",
+     "transform": "nested_series",
+     "transform_keys": [
+      "country",
+      "year"
+     ],
+     "tags": [
+      "gdp",
+      "growth",
+      "real gdp",
+      "forecast",
+      "economy",
+      "weo"
+     ]
+    },
+    "gdp-per-capita": {
+     "title": "GDP per capita, current prices (US$)",
+     "description": "IMF World Economic Outlook GDP per capita in US dollars.",
+     "path": "/NGDPDPC",
+     "params": {},
+     "records": "values.NGDPDPC",
+     "transform": "nested_series",
+     "transform_keys": [
+      "country",
+      "year"
+     ],
+     "tags": [
+      "gdp",
+      "per capita",
+      "income",
+      "weo"
+     ]
+    },
+    "inflation": {
+     "title": "Inflation rate, average consumer prices (annual %)",
+     "description": "IMF World Economic Outlook inflation, history and projections.",
+     "path": "/PCPIPCH",
+     "params": {},
+     "records": "values.PCPIPCH",
+     "transform": "nested_series",
+     "transform_keys": [
+      "country",
+      "year"
+     ],
+     "tags": [
+      "inflation",
+      "cpi",
+      "prices",
+      "weo"
+     ]
+    },
+    "unemployment": {
+     "title": "Unemployment rate (%)",
+     "description": "IMF World Economic Outlook unemployment rate.",
+     "path": "/LUR",
+     "params": {},
+     "records": "values.LUR",
+     "transform": "nested_series",
+     "transform_keys": [
+      "country",
+      "year"
+     ],
+     "tags": [
+      "unemployment",
+      "jobs",
+      "labor",
+      "weo"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0003",
+   "id": "open-meteo",
+   "name": "Open-Meteo",
+   "category": "Weather",
+   "auth": "none",
+   "base_url": "https://api.open-meteo.com/v1",
+   "docs": "https://open-meteo.com/en/docs",
+   "description": "Free weather forecasts for any coordinates, no key needed.",
+   "routes": {
+    "forecast-hourly": {
+     "title": "Hourly temperature forecast (Lisbon by default)",
+     "description": "Hourly temperature and precipitation for the next 3 days.",
+     "path": "/forecast",
+     "params": {
+      "latitude": 38.72,
+      "longitude": -9.14,
+      "hourly": "temperature_2m,precipitation",
+      "forecast_days": 3
+     },
+     "records": "hourly",
+     "transform": "columns",
+     "tags": [
+      "weather",
+      "forecast",
+      "temperature",
+      "rain"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0004",
+   "id": "huggingface",
+   "name": "Hugging Face Datasets",
+   "category": "Aggregators / Machine learning",
+   "auth": "none",
+   "docs": "https://huggingface.co/docs/dataset-viewer",
+   "description": "Hundreds of thousands of machine-learning datasets: text, images, audio, tabular. Public ones need no account.",
+   "routes": {
+    "search": {
+     "title": "Search datasets",
+     "description": "Datasets on the Hugging Face Hub matching your words, with downloads and likes.",
+     "url": "https://huggingface.co/api/datasets?search={query}&limit=1000",
+     "tags": [
+      "search",
+      "machine learning",
+      "ai",
+      "nlp",
+      "datasets"
+     ]
+    },
+    "splits": {
+     "title": "Configs and splits of a dataset",
+     "description": "The configs and splits (train, test…) a dataset has, e.g. dataset=stanfordnlp/imdb.",
+     "url": "https://datasets-server.huggingface.co/splits?dataset={dataset}",
+     "tags": [
+      "splits",
+      "configs",
+      "machine learning"
+     ],
+     "records": "splits"
+    },
+    "rows": {
+     "title": "First 100 rows of a split",
+     "description": "A preview: the first 100 rows of one config and split.",
+     "url": "https://datasets-server.huggingface.co/rows?dataset={dataset}&config={config}&split={split}&offset=0&length=100",
+     "tags": [
+      "rows",
+      "preview",
+      "machine learning"
+     ],
+     "records": "rows"
+    },
+    "parquet": {
+     "title": "A split as Parquet",
+     "description": "The first Parquet file of one config and split (the full data for most datasets; large ones have several files: n=0, 1, 2…).",
+     "url": "https://huggingface.co/api/datasets/{dataset}/parquet/{config}/{split}/{n}.parquet",
+     "tags": [
+      "parquet",
+      "download",
+      "machine learning"
+     ],
+     "type": "file",
+     "params": {
+      "n": "0"
+     }
+    }
+   }
+  },
+  {
+   "code": "PA0005",
+   "id": "open-canada",
+   "name": "Open Government Canada",
+   "category": "Aggregators / Open government data (CKAN)",
+   "auth": "none",
+   "docs": "https://open.canada.ca/en/access-our-application-programming-interface-api",
+   "description": "Canada government open-data portal (CKAN): thousands of datasets from public agencies.",
+   "routes": {
+    "search": {
+     "title": "Search datasets",
+     "description": "Datasets on Open Government Canada matching your words: title, publisher, resources.",
+     "url": "https://open.canada.ca/data/api/3/action/package_search?q={query}&rows=1000",
+     "tags": [
+      "search",
+      "catalog",
+      "open data",
+      "government",
+      "canada"
+     ],
+     "records": "result.results"
+    },
+    "dataset": {
+     "title": "Files of one dataset",
+     "description": "The resources (files and links) of one dataset, by its name or id.",
+     "url": "https://open.canada.ca/data/api/3/action/package_show?id={dataset}",
+     "tags": [
+      "resources",
+      "files",
+      "dataset",
+      "canada"
+     ],
+     "records": "result.resources"
+    }
+   }
+  },
+  {
+   "code": "PA0006",
+   "id": "opendata-swiss",
+   "name": "opendata.swiss",
+   "category": "Aggregators / Open government data (CKAN)",
+   "auth": "none",
+   "docs": "https://handbook.opendata.swiss/en/content/nutzen/api-nutzen.html",
+   "description": "Switzerland government open-data portal (CKAN): thousands of datasets from public agencies.",
+   "routes": {
+    "search": {
+     "title": "Search datasets",
+     "description": "Datasets on opendata.swiss matching your words: title, publisher, resources.",
+     "url": "https://ckan.opendata.swiss/api/3/action/package_search?q={query}&rows=1000",
+     "tags": [
+      "search",
+      "catalog",
+      "open data",
+      "government",
+      "switzerland"
+     ],
+     "records": "result.results"
+    },
+    "dataset": {
+     "title": "Files of one dataset",
+     "description": "The resources (files and links) of one dataset, by its name or id.",
+     "url": "https://ckan.opendata.swiss/api/3/action/package_show?id={dataset}",
+     "tags": [
+      "resources",
+      "files",
+      "dataset",
+      "switzerland"
+     ],
+     "records": "result.resources"
+    }
+   }
+  },
+  {
+   "code": "PA0007",
+   "id": "data-gov-au",
+   "name": "data.gov.au",
+   "category": "Aggregators / Open government data (CKAN)",
+   "auth": "none",
+   "docs": "https://data.gov.au/data/api/3",
+   "description": "Australia government open-data portal (CKAN): thousands of datasets from public agencies.",
+   "routes": {
+    "search": {
+     "title": "Search datasets",
+     "description": "Datasets on data.gov.au matching your words: title, publisher, resources.",
+     "url": "https://data.gov.au/data/api/3/action/package_search?q={query}&rows=1000",
+     "tags": [
+      "search",
+      "catalog",
+      "open data",
+      "government",
+      "australia"
+     ],
+     "records": "result.results"
+    },
+    "dataset": {
+     "title": "Files of one dataset",
+     "description": "The resources (files and links) of one dataset, by its name or id.",
+     "url": "https://data.gov.au/data/api/3/action/package_show?id={dataset}",
+     "tags": [
+      "resources",
+      "files",
+      "dataset",
+      "australia"
+     ],
+     "records": "result.resources"
+    }
+   }
+  },
+  {
+   "code": "PA0008",
+   "id": "hdx",
+   "name": "Humanitarian Data Exchange",
+   "category": "Aggregators / Open government data (CKAN)",
+   "auth": "none",
+   "docs": "https://data.humdata.org/faqs/devs",
+   "description": "The UN's open platform for humanitarian data: crises, refugees, food security, health, by country (CKAN).",
+   "routes": {
+    "search": {
+     "title": "Search datasets",
+     "description": "Datasets on Humanitarian Data Exchange matching your words: title, publisher, resources.",
+     "url": "https://data.humdata.org/api/3/action/package_search?q={query}&rows=1000",
+     "tags": [
+      "search",
+      "catalog",
+      "open data",
+      "government",
+      "humanitarian"
+     ],
+     "records": "result.results"
+    },
+    "dataset": {
+     "title": "Files of one dataset",
+     "description": "The resources (files and links) of one dataset, by its name or id.",
+     "url": "https://data.humdata.org/api/3/action/package_show?id={dataset}",
+     "tags": [
+      "resources",
+      "files",
+      "dataset",
+      "humanitarian"
+     ],
+     "records": "result.resources"
+    }
+   }
+  },
+  {
+   "code": "PA0009",
+   "id": "data-europa",
+   "name": "data.europa.eu",
+   "category": "Aggregators / Open government data",
+   "auth": "none",
+   "docs": "https://data.europa.eu/en/about/api",
+   "description": "The official portal for European data: datasets from EU institutions and the national portals of every member state.",
+   "routes": {
+    "search": {
+     "title": "Search datasets",
+     "description": "Datasets from every European portal matching your words, with publisher and files.",
+     "url": "https://data.europa.eu/api/hub/search/search?q={query}&limit=1000",
+     "tags": [
+      "search",
+      "catalog",
+      "europe",
+      "eu",
+      "open data",
+      "government"
+     ],
+     "records": "result.results"
+    }
+   }
+  },
+  {
+   "code": "PA0010",
+   "id": "socrata",
+   "name": "Socrata Open Data",
+   "category": "Aggregators / Open government data",
+   "auth": "none",
+   "docs": "https://dev.socrata.com/docs/other/discovery",
+   "description": "City, state and agency portals on Socrata (Chicago, New York, San Francisco, CDC…), searched together.",
+   "routes": {
+    "search": {
+     "title": "Search datasets on every Socrata portal",
+     "description": "Datasets matching your words; each result names its domain and id.",
+     "url": "https://api.us.socrata.com/api/catalog/v1?q={query}&limit=1000",
+     "tags": [
+      "search",
+      "catalog",
+      "city",
+      "open data",
+      "government"
+     ],
+     "records": "results"
+    },
+    "rows": {
+     "title": "Rows of one dataset",
+     "description": "Up to 50,000 rows of one dataset, e.g. domain=data.cityofchicago.org dataset=ijzp-q8t2.",
+     "url": "https://{domain}/resource/{dataset}.json?$limit=50000",
+     "tags": [
+      "rows",
+      "dataset",
+      "city",
+      "open data"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0011",
+   "id": "zenodo",
+   "name": "Zenodo",
+   "category": "Aggregators / Research data",
+   "auth": "none",
+   "docs": "https://developers.zenodo.org/",
+   "description": "CERN's open research repository: datasets, papers and software with DOIs.",
+   "routes": {
+    "search": {
+     "title": "Search records",
+     "description": "Records matching your words, with title, DOI, type and files.",
+     "url": "https://zenodo.org/api/records?q={query}&size=25",
+     "tags": [
+      "search",
+      "research",
+      "science",
+      "doi"
+     ],
+     "records": "hits.hits"
+    },
+    "files": {
+     "title": "Files of one record",
+     "description": "The files of one record (by its number), with download links and checksums.",
+     "url": "https://zenodo.org/api/records/{record}",
+     "tags": [
+      "files",
+      "research",
+      "download"
+     ],
+     "records": "files"
+    }
+   }
+  },
+  {
+   "code": "PA0012",
+   "id": "dataverse-harvard",
+   "name": "Harvard Dataverse",
+   "category": "Aggregators / Research data",
+   "auth": "none",
+   "docs": "https://guides.dataverse.org/en/latest/api/search.html",
+   "description": "Research datasets from Harvard and institutions worldwide.",
+   "routes": {
+    "search": {
+     "title": "Search datasets",
+     "description": "Datasets matching your words, with title, DOI, authors and dates.",
+     "url": "https://dataverse.harvard.edu/api/search?q={query}&type=dataset&per_page=1000",
+     "tags": [
+      "search",
+      "research",
+      "science",
+      "social science"
+     ],
+     "records": "data.items"
+    }
+   }
+  },
+  {
+   "code": "PA0013",
+   "id": "eurostat",
+   "name": "Eurostat",
+   "category": "Aggregators / Official statistics",
+   "auth": "none",
+   "docs": "https://wikis.ec.europa.eu/display/EUROSTATHELP/API+Statistics+-+data+query",
+   "description": "Official statistics of the European Union: economy, population, trade, environment.",
+   "routes": {
+    "dataset": {
+     "title": "One dataset as CSV",
+     "description": "A whole dataset by its code, e.g. dataset=nama_10_gdp (GDP) or demo_pjan (population).",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/{dataset}?format=SDMX-CSV&compressed=false",
+     "tags": [
+      "europe",
+      "eu",
+      "statistics",
+      "economy",
+      "population"
+     ],
+     "type": "file"
+    },
+    "contents": {
+     "title": "Table of contents",
+     "description": "Every Eurostat dataset with its code and title.",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en",
+     "tags": [
+      "catalog",
+      "codes",
+      "europe",
+      "statistics"
+     ],
+     "type": "file"
+    }
+   }
+  },
+  {
+   "code": "PA0014",
+   "id": "fred",
+   "name": "FRED (St. Louis Fed)",
+   "category": "Finance / Economics",
+   "auth": {
+    "type": "query",
+    "name": "api_key"
+   },
+   "key_env": "FRED_API_KEY",
+   "docs": "https://fred.stlouisfed.org/docs/api/fred/",
+   "description": "800,000+ US and international economic time series. A free key from fred.stlouisfed.org goes in .env as FRED_API_KEY.",
+   "routes": {
+    "series": {
+     "title": "Observations of one series",
+     "description": "Every observation of a series, e.g. series=GDP, UNRATE, CPIAUCSL, DGS10.",
+     "url": "https://api.stlouisfed.org/fred/series/observations?series_id={series}&file_type=json",
+     "tags": [
+      "economy",
+      "time series",
+      "macro",
+      "rates",
+      "inflation",
+      "unemployment"
+     ],
+     "records": "observations"
+    },
+    "search": {
+     "title": "Search series",
+     "description": "Series matching your words, with id, title, frequency and units.",
+     "url": "https://api.stlouisfed.org/fred/series/search?search_text={query}&file_type=json",
+     "tags": [
+      "search",
+      "economy",
+      "time series"
+     ],
+     "records": "seriess"
+    }
+   }
+  },
+  {
+   "code": "PA0015",
+   "id": "sec-edgar",
+   "name": "SEC EDGAR",
+   "category": "Finance / Filings",
+   "auth": "none",
+   "docs": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+   "description": "US company filings and reported financials (XBRL) from the SEC. Companies are named by CIK, 10 digits with leading zeros.",
+   "routes": {
+    "filings": {
+     "title": "Recent filings of a company",
+     "description": "A company's recent filings (form, date, document), e.g. cik=0000320193 (Apple).",
+     "url": "https://data.sec.gov/submissions/CIK{cik}.json",
+     "tags": [
+      "filings",
+      "10-k",
+      "10-q",
+      "companies",
+      "stocks"
+     ],
+     "records": "filings.recent",
+     "transform": "columns"
+    },
+    "concept": {
+     "title": "One reported figure over time",
+     "description": "Every value a company reported for one XBRL concept, e.g. concept=Revenues or NetIncomeLoss.",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}/us-gaap/{concept}.json",
+     "tags": [
+      "financials",
+      "revenue",
+      "income",
+      "xbrl",
+      "companies"
+     ],
+     "records": "units.USD"
+    }
+   }
+  },
+  {
+   "code": "PA0016",
+   "id": "owid",
+   "name": "Our World in Data",
+   "category": "Aggregators / Research data",
+   "auth": "none",
+   "docs": "https://docs.owid.io/projects/etl/api/",
+   "description": "The data behind Our World in Data's charts: health, energy, climate, poverty, by country and year.",
+   "routes": {
+    "chart": {
+     "title": "The data of one chart",
+     "description": "A chart's full data by its name in the URL, e.g. chart=life-expectancy or co2-emissions-per-capita.",
+     "url": "https://ourworldindata.org/grapher/{chart}.csv?v=1&csvType=full&useColumnShortNames=false",
+     "tags": [
+      "health",
+      "energy",
+      "climate",
+      "poverty",
+      "population",
+      "countries"
+     ],
+     "type": "file"
+    }
+   }
+  },
+  {
+   "code": "PA0017",
+   "id": "kaggle-search",
+   "name": "Kaggle",
+   "category": "Aggregators / Machine learning",
+   "auth": "none",
+   "docs": "https://www.kaggle.com/docs/api",
+   "description": "Search Kaggle's datasets. To download one: /kaggle owner/slug.",
+   "routes": {
+    "search": {
+     "title": "Search datasets",
+     "description": "Kaggle datasets matching your words, with size, downloads and license.",
+     "url": "https://www.kaggle.com/api/v1/datasets/list?search={query}",
+     "tags": [
+      "search",
+      "machine learning",
+      "datasets",
+      "competitions"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0018",
+   "id": "coingecko",
+   "name": "CoinGecko",
+   "category": "Finance / Crypto",
+   "auth": "none",
+   "docs": "https://docs.coingecko.com/reference/introduction",
+   "description": "Crypto prices, market caps and volumes (the free public API; it limits how often you can ask).",
+   "routes": {
+    "markets": {
+     "title": "Top coins by market cap",
+     "description": "The top 250 coins: price, market cap, volume, 24 h change.",
+     "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency={currency}&per_page=250",
+     "tags": [
+      "crypto",
+      "bitcoin",
+      "prices",
+      "market cap"
+     ],
+     "params": {
+      "currency": "usd"
+     }
+    },
+    "history": {
+     "title": "Price history of a coin",
+     "description": "Daily prices of one coin, e.g. coin=bitcoin or ethereum (days up to 365 on the free API).",
+     "url": "https://api.coingecko.com/api/v3/coins/{coin}/market_chart?vs_currency={currency}&days={days}&interval=daily",
+     "tags": [
+      "crypto",
+      "prices",
+      "history",
+      "time series"
+     ],
+     "params": {
+      "currency": "usd",
+      "days": "365"
+     },
+     "records": "prices",
+     "transform": "lists",
+     "transform_keys": [
+      "time",
+      "price"
+     ],
+     "unix_time": [
+      "time"
+     ]
+    },
+    "coins": {
+     "title": "Every coin id",
+     "description": "The id, symbol and name of every coin (the ids the other routes take).",
+     "url": "https://api.coingecko.com/api/v3/coins/list",
+     "tags": [
+      "crypto",
+      "ids",
+      "symbols"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0019",
+   "id": "us-treasury",
+   "name": "US Treasury",
+   "category": "Finance / Rates",
+   "auth": "none",
+   "docs": "https://fiscaldata.treasury.gov/api-documentation/",
+   "description": "US Treasury yield curve rates and the government's average interest rates on its debt.",
+   "routes": {
+    "yield-curve": {
+     "title": "Daily yield curve rates",
+     "description": "Par yield curve rates (1 month to 30 years) for each business day of a year.",
+     "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv",
+     "tags": [
+      "rates",
+      "yields",
+      "bonds",
+      "treasury",
+      "interest"
+     ],
+     "type": "file",
+     "params": {
+      "year": "2026"
+     }
+    },
+    "avg-interest": {
+     "title": "Average interest rates on federal debt",
+     "description": "Monthly average interest rates on Treasury securities, newest first.",
+     "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?page[size]=10000&sort=-record_date",
+     "tags": [
+      "rates",
+      "debt",
+      "treasury",
+      "interest"
+     ],
+     "records": "data"
+    }
+   }
+  },
+  {
+   "code": "PA0020",
+   "id": "ecb",
+   "name": "European Central Bank",
+   "category": "Finance / Rates",
+   "auth": "none",
+   "docs": "https://data.ecb.europa.eu/help/api/overview",
+   "description": "ECB statistics: euro exchange rates, interest rates, money and banking.",
+   "routes": {
+    "fx": {
+     "title": "Daily euro exchange rate",
+     "description": "The ECB reference rate of the euro against one currency, every day, e.g. currency=USD.",
+     "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.{currency}.EUR.SP00.A?format=csvdata",
+     "tags": [
+      "exchange rates",
+      "fx",
+      "euro",
+      "currency"
+     ],
+     "type": "file",
+     "params": {
+      "currency": "USD"
+     }
+    },
+    "series": {
+     "title": "Any ECB series",
+     "description": "One series by dataflow and key, e.g. flow=FM key=B.U2.EUR.4F.KR.MRR_FR.LEV (main refinancing rate).",
+     "url": "https://data-api.ecb.europa.eu/service/data/{flow}/{key}?format=csvdata",
+     "tags": [
+      "rates",
+      "money",
+      "banking",
+      "euro"
+     ],
+     "type": "file"
+    }
+   }
+  },
+  {
+   "code": "PA0021",
+   "id": "islp",
+   "name": "ISLP: Introduction to Statistical Learning (Python)",
+   "category": "Classic datasets / Statistics teaching",
+   "type": "file",
+   "auth": "none",
+   "docs": "https://islp.readthedocs.io/en/latest/datasets.html",
+   "description": "The datasets of 'An Introduction to Statistical Learning, with Applications in Python' (James, Witten, Hastie, Tibshirani, Taylor), as shipped in the ISLP package 0.6.0 (BSD license).",
+   "routes": {
+    "auto": {
+     "title": "Auto",
+     "description": "Gas mileage, horsepower and other details of 392 cars.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Auto.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "auto",
+      "cars",
+      "mpg",
+      "regression"
+     ]
+    },
+    "bikeshare": {
+     "title": "Bikeshare",
+     "description": "Hourly bike rentals of Capital Bikeshare in Washington, DC, in 2011, with weather.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Bikeshare.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "bikeshare",
+      "bikes",
+      "poisson",
+      "regression"
+     ]
+    },
+    "boston": {
+     "title": "Boston",
+     "description": "Housing values in 506 Boston suburbs (the ISLR2 version, without the race-based B variable).",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Boston.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "boston",
+      "housing",
+      "regression"
+     ]
+    },
+    "braincancer": {
+     "title": "BrainCancer",
+     "description": "Survival times of 88 patients with a primary brain tumour.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/BrainCancer.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "braincancer",
+      "survival",
+      "health"
+     ]
+    },
+    "caravan": {
+     "title": "Caravan",
+     "description": "5,822 insurance customers, 86 variables, and whether each bought caravan insurance.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Caravan.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "caravan",
+      "insurance",
+      "classification"
+     ]
+    },
+    "carseats": {
+     "title": "Carseats",
+     "description": "Simulated sales of child car seats at 400 stores.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Carseats.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "carseats",
+      "sales",
+      "regression",
+      "trees"
+     ]
+    },
+    "college": {
+     "title": "College",
+     "description": "Statistics of 777 US colleges from US News and World Report, 1995.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/College.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "college",
+      "education",
+      "universities"
+     ]
+    },
+    "credit": {
+     "title": "Credit",
+     "description": "Simulated credit card balances of 400 customers.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Credit.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "credit",
+      "credit",
+      "regression"
+     ]
+    },
+    "default": {
+     "title": "Default",
+     "description": "Simulated records of 10,000 customers: income, balance, and whether they defaulted.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Default.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "default",
+      "credit",
+      "default",
+      "classification"
+     ]
+    },
+    "fund": {
+     "title": "Fund",
+     "description": "Simulated monthly returns of 2,000 hedge fund managers over 50 months.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Fund.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "fund",
+      "finance",
+      "multiple testing"
+     ]
+    },
+    "hitters": {
+     "title": "Hitters",
+     "description": "Major League Baseball, 1986-87: statistics and salaries of 322 players.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Hitters.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "hitters",
+      "baseball",
+      "salaries",
+      "regression"
+     ]
+    },
+    "khan_xtrain": {
+     "title": "Khan_xtrain",
+     "description": "Gene expression of small round blue cell tumours (Khan): training predictors.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Khan_xtrain.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "khan_xtrain",
+      "genes",
+      "khan",
+      "classification"
+     ]
+    },
+    "khan_ytrain": {
+     "title": "Khan_ytrain",
+     "description": "Khan gene expression: training tumour classes.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Khan_ytrain.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "khan_ytrain",
+      "genes",
+      "khan"
+     ]
+    },
+    "khan_xtest": {
+     "title": "Khan_xtest",
+     "description": "Khan gene expression: test predictors.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Khan_xtest.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "khan_xtest",
+      "genes",
+      "khan"
+     ]
+    },
+    "khan_ytest": {
+     "title": "Khan_ytest",
+     "description": "Khan gene expression: test tumour classes.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Khan_ytest.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "khan_ytest",
+      "genes",
+      "khan"
+     ]
+    },
+    "nci60labs": {
+     "title": "NCI60labs",
+     "description": "NCI60: the cancer type of each of 64 cell lines (labels for NCI60data).",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/NCI60labs.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "nci60labs",
+      "genes",
+      "nci60",
+      "cancer"
+     ]
+    },
+    "nyse": {
+     "title": "NYSE",
+     "description": "New York Stock Exchange, 1962-1986: daily volume, Dow Jones returns and volatility.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/NYSE.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "nyse",
+      "stocks",
+      "time series"
+     ]
+    },
+    "oj": {
+     "title": "OJ",
+     "description": "1,070 orange juice purchases: Citrus Hill or Minute Maid, with prices and discounts.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/OJ.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "oj",
+      "sales",
+      "classification"
+     ]
+    },
+    "portfolio": {
+     "title": "Portfolio",
+     "description": "100 simulated returns of two assets.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Portfolio.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "portfolio",
+      "finance",
+      "bootstrap"
+     ]
+    },
+    "publication": {
+     "title": "Publication",
+     "description": "Time to publication of 244 clinical trials.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Publication.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "publication",
+      "survival",
+      "health"
+     ]
+    },
+    "smarket": {
+     "title": "Smarket",
+     "description": "S&P 500 daily percentage returns, 2001-2005 (1,250 days).",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Smarket.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "smarket",
+      "stocks",
+      "classification",
+      "time series"
+     ]
+    },
+    "wage": {
+     "title": "Wage",
+     "description": "Wages and other data of 3,000 male workers in the US Mid-Atlantic region.",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Wage.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "wage",
+      "wages",
+      "regression"
+     ]
+    },
+    "weekly": {
+     "title": "Weekly",
+     "description": "S&P 500 weekly returns, 1990-2010 (1,089 weeks).",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/Weekly.csv",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "weekly",
+      "stocks",
+      "classification",
+      "time series"
+     ]
+    },
+    "nci60data": {
+     "title": "NCI60data",
+     "description": "NCI60: expression of 6,830 genes in 64 cancer cell lines, as a NumPy array (.npy; load with numpy.load).",
+     "url": "https://raw.githubusercontent.com/intro-stat-learning/ISLP/v0.6.0/ISLP/data/NCI60data.npy",
+     "tags": [
+      "islp",
+      "islr",
+      "statistical learning",
+      "nci60",
+      "genes",
+      "numpy",
+      "clustering"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0022",
+   "id": "datasaurus",
+   "name": "datasauRus",
+   "category": "Classic datasets / Statistics teaching",
+   "type": "file",
+   "auth": "none",
+   "docs": "https://jumpingrivers.github.io/datasauRus/",
+   "description": "Why you should always plot your data: the Datasaurus Dozen (Matejka & Fitzmaurice, Autodesk Research, 2017, after Alberto Cairo) and related sets, from the datasauRus R package by Jumping Rivers (MIT license).",
+   "routes": {
+    "dozen": {
+     "title": "The Datasaurus Dozen (long)",
+     "description": "13 sets of x, y points with nearly the same means, standard deviations and correlation, yet one draws a dinosaur, others a star, circles, lines. One row per point: dataset, x, y.",
+     "url": "https://raw.githubusercontent.com/jumpingrivers/datasauRus/269706b98d171fe52258e4a7288e26e1b37512f5/inst/extdata/DatasaurusDozen-Long.tsv",
+     "tags": [
+      "datasaurus",
+      "summary statistics",
+      "visualization",
+      "teaching",
+      "anscombe"
+     ]
+    },
+    "dozen-wide": {
+     "title": "The Datasaurus Dozen (wide)",
+     "description": "13 sets of x, y points with nearly the same means, standard deviations and correlation, yet one draws a dinosaur, others a star, circles, lines. Two columns per set.",
+     "url": "https://raw.githubusercontent.com/jumpingrivers/datasauRus/269706b98d171fe52258e4a7288e26e1b37512f5/inst/extdata/DatasaurusDozen-Wide.tsv",
+     "tags": [
+      "datasaurus",
+      "summary statistics",
+      "visualization",
+      "teaching",
+      "anscombe"
+     ]
+    },
+    "simpsons-paradox": {
+     "title": "Simpson's paradox (long)",
+     "description": "Two sets where the trend of every group is the opposite of the trend of the whole. One row per point: dataset, x, y.",
+     "url": "https://raw.githubusercontent.com/jumpingrivers/datasauRus/269706b98d171fe52258e4a7288e26e1b37512f5/inst/extdata/SimpsonsParadox-Long.tsv",
+     "tags": [
+      "datasaurus",
+      "summary statistics",
+      "visualization",
+      "teaching",
+      "anscombe",
+      "simpsons paradox"
+     ]
+    },
+    "simpsons-paradox-wide": {
+     "title": "Simpson's paradox (wide)",
+     "description": "Two sets where the trend of every group is the opposite of the trend of the whole. Two columns per set.",
+     "url": "https://raw.githubusercontent.com/jumpingrivers/datasauRus/269706b98d171fe52258e4a7288e26e1b37512f5/inst/extdata/SimpsonsParadox-Wide.tsv",
+     "tags": [
+      "datasaurus",
+      "summary statistics",
+      "visualization",
+      "teaching",
+      "anscombe",
+      "simpsons paradox"
+     ]
+    },
+    "box-plots": {
+     "title": "Same box plots (long)",
+     "description": "Sets with identical box plots but very different distributions. One row per point: dataset, x, y.",
+     "url": "https://raw.githubusercontent.com/jumpingrivers/datasauRus/269706b98d171fe52258e4a7288e26e1b37512f5/inst/extdata/Boxplots-Long.tsv",
+     "tags": [
+      "datasaurus",
+      "summary statistics",
+      "visualization",
+      "teaching",
+      "anscombe"
+     ]
+    },
+    "box-plots-wide": {
+     "title": "Same box plots (wide)",
+     "description": "Sets with identical box plots but very different distributions. Two columns per set.",
+     "url": "https://raw.githubusercontent.com/jumpingrivers/datasauRus/269706b98d171fe52258e4a7288e26e1b37512f5/inst/extdata/Boxplots-Wide.tsv",
+     "tags": [
+      "datasaurus",
+      "summary statistics",
+      "visualization",
+      "teaching",
+      "anscombe"
+     ]
+    },
+    "twelve-from-slant": {
+     "title": "Twelve from slant (long)",
+     "description": "12 sets with the same summary statistics as a slanted line. One row per point: dataset, x, y.",
+     "url": "https://raw.githubusercontent.com/jumpingrivers/datasauRus/269706b98d171fe52258e4a7288e26e1b37512f5/inst/extdata/TwelveFromSlant-Long.tsv",
+     "tags": [
+      "datasaurus",
+      "summary statistics",
+      "visualization",
+      "teaching",
+      "anscombe"
+     ]
+    },
+    "twelve-from-slant-wide": {
+     "title": "Twelve from slant (wide)",
+     "description": "12 sets with the same summary statistics as a slanted line. Two columns per set.",
+     "url": "https://raw.githubusercontent.com/jumpingrivers/datasauRus/269706b98d171fe52258e4a7288e26e1b37512f5/inst/extdata/TwelveFromSlant-Wide.tsv",
+     "tags": [
+      "datasaurus",
+      "summary statistics",
+      "visualization",
+      "teaching",
+      "anscombe"
+     ]
+    },
+    "twelve-from-slant-alternate": {
+     "title": "Twelve from slant (alternate) (long)",
+     "description": "An alternate version of the twelve sets from a slanted line. One row per point: dataset, x, y.",
+     "url": "https://raw.githubusercontent.com/jumpingrivers/datasauRus/269706b98d171fe52258e4a7288e26e1b37512f5/inst/extdata/TwelveFromSlant_Alternate-Long.tsv",
+     "tags": [
+      "datasaurus",
+      "summary statistics",
+      "visualization",
+      "teaching",
+      "anscombe"
+     ]
+    },
+    "twelve-from-slant-alternate-wide": {
+     "title": "Twelve from slant (alternate) (wide)",
+     "description": "An alternate version of the twelve sets from a slanted line. Two columns per set.",
+     "url": "https://raw.githubusercontent.com/jumpingrivers/datasauRus/269706b98d171fe52258e4a7288e26e1b37512f5/inst/extdata/TwelveFromSlant_Alternate-Wide.tsv",
+     "tags": [
+      "datasaurus",
+      "summary statistics",
+      "visualization",
+      "teaching",
+      "anscombe"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0023",
+   "id": "uci",
+   "name": "UCI Machine Learning Repository",
+   "category": "Classic datasets / Machine learning",
+   "type": "file",
+   "auth": "none",
+   "docs": "https://archive.ics.uci.edu/",
+   "description": "The University of California, Irvine's repository of machine-learning datasets, since 1987: iris, wine, adult, breast cancer and hundreds more. Most are CC BY 4.0: cite the dataset.",
+   "routes": {
+    "search": {
+     "title": "Search datasets",
+     "description": "UCI datasets matching your words: id and name (the id goes to the dataset and info routes).",
+     "url": "https://archive.ics.uci.edu/api/datasets/list?search={query}",
+     "tags": [
+      "search",
+      "machine learning",
+      "datasets",
+      "uci"
+     ],
+     "type": "api",
+     "records": "data"
+    },
+    "info": {
+     "title": "About one dataset",
+     "description": "Name, abstract, size, tasks, license notes and creators of one dataset, e.g. id=53.",
+     "url": "https://archive.ics.uci.edu/api/dataset?id={id}",
+     "tags": [
+      "uci",
+      "metadata",
+      "machine learning"
+     ],
+     "type": "api",
+     "records": "data"
+    },
+    "dataset": {
+     "title": "Any dataset as CSV",
+     "description": "The CSV of any UCI dataset by its id, e.g. id=53 (the search route finds ids).",
+     "url": "https://archive.ics.uci.edu/static/public/{id}/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "download"
+     ]
+    },
+    "iris": {
+     "title": "Iris",
+     "description": "Fisher's 1936 iris flowers: sepal and petal sizes of three species. The classic first classification dataset. 150 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/53/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "iris",
+      "flowers",
+      "fisher",
+      "classification"
+     ]
+    },
+    "wine": {
+     "title": "Wine",
+     "description": "Chemical analysis of 178 Italian wines from three cultivars. 178 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/109/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "wine",
+      "chemistry",
+      "classification"
+     ]
+    },
+    "wine-quality": {
+     "title": "Wine Quality",
+     "description": "Red and white vinho verde wines: physicochemical tests and a quality score. 4,898 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/186/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "wine",
+      "quality",
+      "classification",
+      "regression"
+     ]
+    },
+    "breast-cancer-diagnostic": {
+     "title": "Breast Cancer Wisconsin (Diagnostic)",
+     "description": "Breast Cancer Wisconsin (Diagnostic): cell nucleus features from images, benign or malignant. 569 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/17/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "breast cancer",
+      "wisconsin",
+      "health",
+      "classification"
+     ]
+    },
+    "breast-cancer-original": {
+     "title": "Breast Cancer Wisconsin (Original)",
+     "description": "Breast Cancer Wisconsin (Original), Wolberg 1992: benign or malignant. 699 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/15/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "breast cancer",
+      "wisconsin",
+      "health",
+      "classification"
+     ]
+    },
+    "adult": {
+     "title": "Adult",
+     "description": "Census Income: does a person earn over $50K a year? From the 1994 US census. 48,842 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/2/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "census",
+      "income",
+      "fairness",
+      "classification"
+     ]
+    },
+    "bank-marketing": {
+     "title": "Bank Marketing",
+     "description": "Phone marketing campaigns of a Portuguese bank: did the client subscribe a term deposit? 45,211 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/222/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "bank",
+      "marketing",
+      "classification"
+     ]
+    },
+    "heart-disease": {
+     "title": "Heart Disease",
+     "description": "Heart disease diagnosis: Cleveland, Hungary, Switzerland and VA Long Beach. 303 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/45/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "heart",
+      "health",
+      "classification"
+     ]
+    },
+    "abalone": {
+     "title": "Abalone",
+     "description": "Predict the age of abalone from physical measurements. 4,177 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/1/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "abalone",
+      "biology",
+      "classification",
+      "regression"
+     ]
+    },
+    "car-evaluation": {
+     "title": "Car Evaluation",
+     "description": "Car acceptability from price, maintenance, doors, capacity and safety. 1,728 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/19/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "cars",
+      "classification"
+     ]
+    },
+    "mushroom": {
+     "title": "Mushroom",
+     "description": "Mushrooms from the Audubon field guide: edible or poisonous. 8,124 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/73/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "mushrooms",
+      "biology",
+      "classification"
+     ]
+    },
+    "auto-mpg": {
+     "title": "Auto MPG",
+     "description": "City fuel consumption of cars from the 1970s and early 80s (CMU StatLib). 398 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/9/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "cars",
+      "mpg",
+      "fuel",
+      "regression"
+     ]
+    },
+    "spambase": {
+     "title": "Spambase",
+     "description": "Word and character frequencies of e-mails: spam or not. 4,601 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/94/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "spam",
+      "email",
+      "text",
+      "classification"
+     ]
+    },
+    "student-performance": {
+     "title": "Student Performance",
+     "description": "Grades of Portuguese secondary school students, with demographic and school data. 649 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/320/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "students",
+      "education",
+      "classification",
+      "regression"
+     ]
+    },
+    "banknote": {
+     "title": "Banknote Authentication",
+     "description": "Features of banknote images: genuine or forged. 1,372 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/267/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "banknotes",
+      "forgery",
+      "classification"
+     ]
+    },
+    "glass": {
+     "title": "Glass Identification",
+     "description": "Oxide content of six types of glass (USA Forensic Science Service). 214 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/42/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "glass",
+      "forensics",
+      "classification"
+     ]
+    },
+    "zoo": {
+     "title": "Zoo",
+     "description": "101 animals with 16 traits, in 7 classes. 101 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/111/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "animals",
+      "classification"
+     ]
+    },
+    "ionosphere": {
+     "title": "Ionosphere",
+     "description": "Radar returns from the ionosphere: good or bad. 351 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/52/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "radar",
+      "physics",
+      "classification"
+     ]
+    },
+    "sonar": {
+     "title": "Connectionist Bench (Sonar, Mines vs. Rocks)",
+     "description": "Sonar signals bounced off metal cylinders or rocks. 208 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/151/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "sonar",
+      "mines",
+      "rocks",
+      "classification"
+     ]
+    },
+    "credit-default-taiwan": {
+     "title": "Default of Credit Card Clients",
+     "description": "Default of credit card clients in Taiwan, 2005. 30,000 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/350/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "credit",
+      "default",
+      "classification"
+     ]
+    },
+    "german-credit": {
+     "title": "Statlog (German Credit Data)",
+     "description": "Statlog German credit: good or bad credit risks. 1,000 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/144/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "credit",
+      "risk",
+      "classification"
+     ]
+    },
+    "concrete": {
+     "title": "Concrete Compressive Strength",
+     "description": "Concrete compressive strength from its ingredients and age. 1,030 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/165/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "concrete",
+      "engineering",
+      "regression"
+     ]
+    },
+    "bike-sharing": {
+     "title": "Bike Sharing",
+     "description": "Hourly rental bike counts of Capital Bikeshare, 2011-2012, with weather. 17,389 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/275/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "bikes",
+      "weather",
+      "regression"
+     ]
+    },
+    "energy-efficiency": {
+     "title": "Energy Efficiency",
+     "description": "Heating and cooling loads of building shapes. 768 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/242/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "energy",
+      "buildings",
+      "classification",
+      "regression"
+     ]
+    },
+    "air-quality": {
+     "title": "Air Quality",
+     "description": "Hourly readings of a gas sensor array in an Italian city. 9,358 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/360/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "air quality",
+      "sensors",
+      "time series",
+      "regression"
+     ]
+    },
+    "digits": {
+     "title": "Optical Recognition of Handwritten Digits",
+     "description": "Optical recognition of handwritten digits (8x8 bitmaps). 5,620 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/80/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "digits",
+      "handwriting",
+      "images",
+      "classification"
+     ]
+    },
+    "letter-recognition": {
+     "title": "Letter Recognition",
+     "description": "Features of letter images: identify the letter. 20,000 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/59/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "letters",
+      "images",
+      "classification"
+     ]
+    },
+    "covertype": {
+     "title": "Covertype",
+     "description": "Forest cover type from cartographic variables (581,012 cells). 581,012 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/31/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "forest",
+      "geography",
+      "classification"
+     ]
+    },
+    "yeast": {
+     "title": "Yeast",
+     "description": "Cellular localization sites of yeast proteins. 1,484 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/110/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "yeast",
+      "proteins",
+      "biology",
+      "classification"
+     ]
+    },
+    "ecoli": {
+     "title": "Ecoli",
+     "description": "Protein localization sites in E. coli. 336 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/39/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "ecoli",
+      "proteins",
+      "biology",
+      "classification"
+     ]
+    },
+    "haberman": {
+     "title": "Haberman's Survival",
+     "description": "Survival of patients after breast cancer surgery (Haberman, 1958-1970). 306 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/43/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "survival",
+      "health",
+      "classification"
+     ]
+    },
+    "congressional-voting": {
+     "title": "Congressional Voting Records",
+     "description": "1984 US House of Representatives votes: Republican or Democrat. 435 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/105/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "politics",
+      "votes",
+      "classification"
+     ]
+    },
+    "balance-scale": {
+     "title": "Balance Scale",
+     "description": "Balance scale tip direction from weights and distances. 625 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/12/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "psychology",
+      "classification"
+     ]
+    },
+    "tic-tac-toe": {
+     "title": "Tic-Tac-Toe Endgame",
+     "description": "Tic-tac-toe endgame boards: does x win? 958 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/101/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "games",
+      "classification"
+     ]
+    },
+    "parkinsons": {
+     "title": "Parkinsons",
+     "description": "Voice measurements of people with and without Parkinson's disease. 197 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/174/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "parkinsons",
+      "health",
+      "voice",
+      "classification"
+     ]
+    },
+    "magic-gamma": {
+     "title": "MAGIC Gamma Telescope",
+     "description": "Simulated gamma-ray and hadron events in the MAGIC telescope. 19,020 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/159/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "astronomy",
+      "physics",
+      "classification"
+     ]
+    },
+    "online-retail": {
+     "title": "Online Retail",
+     "description": "Every transaction of a UK online retailer, December 2010 to December 2011. 541,909 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/352/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "retail",
+      "ecommerce",
+      "transactions",
+      "classification",
+      "clustering"
+     ]
+    },
+    "seoul-bike-sharing": {
+     "title": "Seoul Bike Sharing Demand",
+     "description": "Hourly bike rentals in Seoul, with weather. 8,760 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/560/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "bikes",
+      "weather",
+      "regression"
+     ]
+    },
+    "cdc-diabetes": {
+     "title": "CDC Diabetes Health Indicators",
+     "description": "CDC Diabetes Health Indicators (BRFSS 2015 survey). 253,680 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/891/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "diabetes",
+      "health",
+      "classification"
+     ]
+    },
+    "student-dropout": {
+     "title": "Predict Students' Dropout and Academic Success",
+     "description": "Students of a Portuguese university: dropout, enrolled or graduate. 4,424 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/697/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "students",
+      "education",
+      "classification"
+     ]
+    },
+    "online-shoppers": {
+     "title": "Online Shoppers Purchasing Intention Dataset",
+     "description": "Online shopping sessions: did the visit end in a purchase? 12,330 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/468/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "ecommerce",
+      "marketing",
+      "classification",
+      "clustering"
+     ]
+    },
+    "dry-bean": {
+     "title": "Dry Bean",
+     "description": "Shape features of 13,611 grains of seven dry bean varieties. 13,611 rows.",
+     "url": "https://archive.ics.uci.edu/static/public/602/data.csv",
+     "tags": [
+      "uci",
+      "machine learning",
+      "beans",
+      "agriculture",
+      "classification"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0024",
+   "id": "rdatasets",
+   "name": "Rdatasets",
+   "category": "Classic datasets / Statistics teaching",
+   "type": "file",
+   "auth": "none",
+   "docs": "https://vincentarelbundock.github.io/Rdatasets/",
+   "description": "Thousands of datasets from R packages as CSV, collected by Vincent Arel-Bundock: R's own datasets (mtcars, iris, airquality…), MASS, ggplot2, HistData and more. Each keeps the license of its R package.",
+   "routes": {
+    "index": {
+     "title": "Every dataset",
+     "description": "The list of all 3,648 datasets (package, item, title, rows, columns, CSV and documentation links).",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/datasets.csv",
+     "tags": [
+      "index",
+      "catalog",
+      "r",
+      "datasets"
+     ]
+    },
+    "dataset": {
+     "title": "Any dataset",
+     "description": "One dataset by its R package and name, e.g. package=MASS item=Boston (the index route lists them).",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/{package}/{item}.csv",
+     "tags": [
+      "r",
+      "download"
+     ]
+    },
+    "iris": {
+     "title": "iris (datasets)",
+     "description": "Edgar Anderson's Iris Data: 150 rows, 5 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/iris.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "iris",
+      "iris",
+      "flowers",
+      "fisher"
+     ]
+    },
+    "mtcars": {
+     "title": "mtcars (datasets)",
+     "description": "Motor Trend Car Road Tests: 32 rows, 11 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/mtcars.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "mtcars",
+      "mtcars",
+      "cars",
+      "mpg"
+     ]
+    },
+    "anscombe": {
+     "title": "anscombe (datasets)",
+     "description": "Anscombe's Quartet of 'Identical' Simple Linear Regressions: 11 rows, 8 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/anscombe.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "anscombe",
+      "anscombe",
+      "quartet"
+     ]
+    },
+    "faithful": {
+     "title": "faithful (datasets)",
+     "description": "Old Faithful Geyser Data: 272 rows, 2 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/faithful.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "faithful",
+      "old faithful",
+      "geyser"
+     ]
+    },
+    "airquality": {
+     "title": "airquality (datasets)",
+     "description": "New York Air Quality Measurements: 153 rows, 6 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "airquality",
+      "air quality",
+      "new york"
+     ]
+    },
+    "toothgrowth": {
+     "title": "ToothGrowth (datasets)",
+     "description": "The Effect of Vitamin C on Tooth Growth in Guinea Pigs: 60 rows, 3 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/ToothGrowth.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "toothgrowth",
+      "experiment",
+      "anova"
+     ]
+    },
+    "plantgrowth": {
+     "title": "PlantGrowth (datasets)",
+     "description": "Results from an Experiment on Plant Growth: 30 rows, 2 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/PlantGrowth.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "plantgrowth",
+      "experiment",
+      "anova"
+     ]
+    },
+    "chickweight": {
+     "title": "ChickWeight (datasets)",
+     "description": "Weight versus age of chicks on different diets: 578 rows, 4 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/ChickWeight.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "chickweight",
+      "growth",
+      "longitudinal"
+     ]
+    },
+    "cars": {
+     "title": "cars (datasets)",
+     "description": "Speed and Stopping Distances of Cars: 50 rows, 2 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/cars.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "cars",
+      "cars",
+      "regression"
+     ]
+    },
+    "quakes": {
+     "title": "quakes (datasets)",
+     "description": "Locations of Earthquakes off Fiji: 1,000 rows, 5 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/quakes.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "quakes",
+      "earthquakes",
+      "geography"
+     ]
+    },
+    "usarrests": {
+     "title": "USArrests (datasets)",
+     "description": "Violent Crime Rates by US State: 50 rows, 4 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/USArrests.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "usarrests",
+      "crime",
+      "states"
+     ]
+    },
+    "airpassengers": {
+     "title": "AirPassengers (datasets)",
+     "description": "Monthly Airline Passenger Numbers 1949-1960: 144 rows, 2 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/AirPassengers.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "airpassengers",
+      "airline",
+      "time series",
+      "box jenkins"
+     ]
+    },
+    "trees": {
+     "title": "trees (datasets)",
+     "description": "Diameter, Height and Volume for Black Cherry Trees: 31 rows, 3 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/trees.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "trees",
+      "trees",
+      "regression"
+     ]
+    },
+    "swiss": {
+     "title": "swiss (datasets)",
+     "description": "Swiss Fertility and Socioeconomic Indicators (1888) Data: 47 rows, 6 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/swiss.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "swiss",
+      "fertility",
+      "switzerland"
+     ]
+    },
+    "women": {
+     "title": "women (datasets)",
+     "description": "Average Heights and Weights for American Women: 15 rows, 2 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/women.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "women",
+      "heights",
+      "weights"
+     ]
+    },
+    "insectsprays": {
+     "title": "InsectSprays (datasets)",
+     "description": "Effectiveness of Insect Sprays: 72 rows, 2 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/InsectSprays.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "insectsprays",
+      "experiment",
+      "anova"
+     ]
+    },
+    "titanic": {
+     "title": "Titanic (datasets)",
+     "description": "Survival of passengers on the Titanic: 32 rows, 5 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/Titanic.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "titanic",
+      "titanic",
+      "survival"
+     ]
+    },
+    "warpbreaks": {
+     "title": "warpbreaks (datasets)",
+     "description": "The Number of Breaks in Yarn during Weaving: 54 rows, 3 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/warpbreaks.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "warpbreaks",
+      "experiment",
+      "poisson"
+     ]
+    },
+    "sleep": {
+     "title": "sleep (datasets)",
+     "description": "Student's Sleep Data: 20 rows, 3 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/sleep.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "sleep",
+      "student",
+      "t-test",
+      "gosset"
+     ]
+    },
+    "precip": {
+     "title": "precip (datasets)",
+     "description": "Annual Precipitation in Selected US Cities: 70 rows, 1 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/precip.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "precip",
+      "rain",
+      "weather"
+     ]
+    },
+    "lifecyclesavings": {
+     "title": "LifeCycleSavings (datasets)",
+     "description": "Intercountry Life-Cycle Savings Data: 50 rows, 5 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/LifeCycleSavings.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "lifecyclesavings",
+      "economics",
+      "savings"
+     ]
+    },
+    "co2": {
+     "title": "CO2 (datasets)",
+     "description": "Carbon Dioxide Uptake in Grass Plants: 84 rows, 5 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/CO2.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "co2",
+      "plants",
+      "co2"
+     ]
+    },
+    "nile": {
+     "title": "Nile (datasets)",
+     "description": "Flow of the River Nile: 100 rows, 2 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/Nile.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "nile",
+      "river",
+      "time series"
+     ]
+    },
+    "esoph": {
+     "title": "esoph (datasets)",
+     "description": "Smoking, Alcohol and (O)esophageal Cancer: 88 rows, 5 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/esoph.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "esoph",
+      "cancer",
+      "case control"
+     ]
+    },
+    "longley": {
+     "title": "longley (datasets)",
+     "description": "Longley's Economic Regression Data: 16 rows, 7 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/longley.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "longley",
+      "economics",
+      "collinearity"
+     ]
+    },
+    "stackloss": {
+     "title": "stackloss (datasets)",
+     "description": "Brownlee's Stack Loss Plant Data: 21 rows, 4 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/stackloss.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "stackloss",
+      "regression",
+      "industrial"
+     ]
+    },
+    "morley": {
+     "title": "morley (datasets)",
+     "description": "Michelson Speed of Light Data: 100 rows, 3 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/morley.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "morley",
+      "speed of light",
+      "michelson",
+      "physics"
+     ]
+    },
+    "pressure": {
+     "title": "pressure (datasets)",
+     "description": "Vapor Pressure of Mercury as a Function of Temperature: 19 rows, 2 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/pressure.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "pressure",
+      "physics",
+      "mercury"
+     ]
+    },
+    "orange": {
+     "title": "Orange (datasets)",
+     "description": "Growth of Orange Trees: 35 rows, 3 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/Orange.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "orange",
+      "growth",
+      "trees"
+     ]
+    },
+    "ucbadmissions": {
+     "title": "UCBAdmissions (datasets)",
+     "description": "Student Admissions at UC Berkeley: 24 rows, 4 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "ucbadmissions",
+      "simpsons paradox",
+      "berkeley",
+      "admissions"
+     ]
+    },
+    "haireyecolor": {
+     "title": "HairEyeColor (datasets)",
+     "description": "Hair and Eye Color of Statistics Students: 32 rows, 4 columns. From the R package datasets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/HairEyeColor.csv",
+     "tags": [
+      "r",
+      "datasets",
+      "haireyecolor",
+      "contingency table"
+     ]
+    },
+    "mass-cars93": {
+     "title": "Cars93 (MASS)",
+     "description": "Data from 93 Cars on Sale in the USA in 1993: 93 rows, 27 columns. From the R package MASS.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/Cars93.csv",
+     "tags": [
+      "r",
+      "mass",
+      "cars93",
+      "cars"
+     ]
+    },
+    "mass-survey": {
+     "title": "survey (MASS)",
+     "description": "Student Survey Data: 237 rows, 12 columns. From the R package MASS.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/survey.csv",
+     "tags": [
+      "r",
+      "mass",
+      "survey",
+      "students",
+      "survey"
+     ]
+    },
+    "mass-cats": {
+     "title": "cats (MASS)",
+     "description": "Anatomical Data from Domestic Cats: 144 rows, 3 columns. From the R package MASS.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/cats.csv",
+     "tags": [
+      "r",
+      "mass",
+      "cats",
+      "cats",
+      "regression"
+     ]
+    },
+    "mass-mammals": {
+     "title": "mammals (MASS)",
+     "description": "Brain and Body Weights for 62 Species of Land Mammals: 62 rows, 2 columns. From the R package MASS.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/mammals.csv",
+     "tags": [
+      "r",
+      "mass",
+      "mammals",
+      "mammals",
+      "brain",
+      "log scale"
+     ]
+    },
+    "mass-galaxies": {
+     "title": "galaxies (MASS)",
+     "description": "Velocities for 82 Galaxies: 82 rows, 1 columns. From the R package MASS.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/galaxies.csv",
+     "tags": [
+      "r",
+      "mass",
+      "galaxies",
+      "astronomy",
+      "density"
+     ]
+    },
+    "ggplot2-diamonds": {
+     "title": "diamonds (ggplot2)",
+     "description": "Prices of over 50,000 round cut diamonds: 53,940 rows, 10 columns. From the R package ggplot2.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/diamonds.csv",
+     "tags": [
+      "r",
+      "ggplot2",
+      "diamonds",
+      "diamonds",
+      "prices"
+     ]
+    },
+    "ggplot2-mpg": {
+     "title": "mpg (ggplot2)",
+     "description": "Fuel economy data from 1999 to 2008 for 38 popular models of cars: 234 rows, 11 columns. From the R package ggplot2.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/mpg.csv",
+     "tags": [
+      "r",
+      "ggplot2",
+      "mpg",
+      "cars",
+      "mpg",
+      "fuel"
+     ]
+    },
+    "ggplot2-msleep": {
+     "title": "msleep (ggplot2)",
+     "description": "An updated and expanded version of the mammals sleep dataset: 83 rows, 11 columns. From the R package ggplot2.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/msleep.csv",
+     "tags": [
+      "r",
+      "ggplot2",
+      "msleep",
+      "mammals",
+      "sleep"
+     ]
+    },
+    "ggplot2-economics": {
+     "title": "economics (ggplot2)",
+     "description": "US economic time series: 574 rows, 6 columns. From the R package ggplot2.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/economics.csv",
+     "tags": [
+      "r",
+      "ggplot2",
+      "economics",
+      "economics",
+      "unemployment",
+      "time series"
+     ]
+    },
+    "ggplot2-txhousing": {
+     "title": "txhousing (ggplot2)",
+     "description": "Housing sales in TX: 8,602 rows, 9 columns. From the R package ggplot2.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/txhousing.csv",
+     "tags": [
+      "r",
+      "ggplot2",
+      "txhousing",
+      "housing",
+      "texas"
+     ]
+    },
+    "ggplot2-midwest": {
+     "title": "midwest (ggplot2)",
+     "description": "Midwest demographics: 437 rows, 28 columns. From the R package ggplot2.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/midwest.csv",
+     "tags": [
+      "r",
+      "ggplot2",
+      "midwest",
+      "demographics",
+      "census"
+     ]
+    },
+    "gapminder-gapminder": {
+     "title": "gapminder (gapminder)",
+     "description": "Gapminder data: 1,704 rows, 6 columns. From the R package gapminder.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/gapminder/gapminder.csv",
+     "tags": [
+      "r",
+      "gapminder",
+      "gapminder",
+      "gapminder",
+      "life expectancy",
+      "gdp",
+      "population"
+     ]
+    },
+    "quartets-datasaurus_dozen": {
+     "title": "datasaurus_dozen (quartets)",
+     "description": "Datasaurus Dozen Data: 1,846 rows, 3 columns. From the R package quartets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/quartets/datasaurus_dozen.csv",
+     "tags": [
+      "r",
+      "quartets",
+      "datasaurus_dozen",
+      "datasaurus",
+      "summary statistics"
+     ]
+    },
+    "quartets-anscombe_quartet": {
+     "title": "anscombe_quartet (quartets)",
+     "description": "Anscombe's Quartet Data: 44 rows, 3 columns. From the R package quartets.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/quartets/anscombe_quartet.csv",
+     "tags": [
+      "r",
+      "quartets",
+      "anscombe_quartet",
+      "anscombe",
+      "quartet"
+     ]
+    },
+    "histdata-galton": {
+     "title": "Galton (HistData)",
+     "description": "Galton's data on the heights of parents and their children: 928 rows, 2 columns. From the R package HistData.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Galton.csv",
+     "tags": [
+      "r",
+      "histdata",
+      "galton",
+      "galton",
+      "heights",
+      "regression to the mean"
+     ]
+    },
+    "histdata-galtonfamilies": {
+     "title": "GaltonFamilies (HistData)",
+     "description": "Galton's data on the heights of parents and their children, by child: 934 rows, 8 columns. From the R package HistData.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/GaltonFamilies.csv",
+     "tags": [
+      "r",
+      "histdata",
+      "galtonfamilies",
+      "galton",
+      "heights"
+     ]
+    },
+    "histdata-minard.troops": {
+     "title": "Minard.troops (HistData)",
+     "description": "Data from Minard's famous graphic map of Napoleon's march on Moscow: 51 rows, 5 columns. From the R package HistData.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Minard.troops.csv",
+     "tags": [
+      "r",
+      "histdata",
+      "minard.troops",
+      "minard",
+      "napoleon",
+      "visualization"
+     ]
+    },
+    "histdata-snow.deaths": {
+     "title": "Snow.deaths (HistData)",
+     "description": "John Snow's Map and Data on the 1854 London Cholera Outbreak: 578 rows, 3 columns. From the R package HistData.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Snow.deaths.csv",
+     "tags": [
+      "r",
+      "histdata",
+      "snow.deaths",
+      "john snow",
+      "cholera",
+      "epidemiology",
+      "maps"
+     ]
+    },
+    "histdata-nightingale": {
+     "title": "Nightingale (HistData)",
+     "description": "Florence Nightingale's data on deaths in the Crimean War: 24 rows, 10 columns. From the R package HistData.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Nightingale.csv",
+     "tags": [
+      "r",
+      "histdata",
+      "nightingale",
+      "florence nightingale",
+      "crimean war",
+      "visualization"
+     ]
+    },
+    "histdata-guerry": {
+     "title": "Guerry (HistData)",
+     "description": "Data from A.-M. Guerry, \"Essay on the Moral Statistics of France\": 86 rows, 23 columns. From the R package HistData.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv",
+     "tags": [
+      "r",
+      "histdata",
+      "guerry",
+      "guerry",
+      "france",
+      "moral statistics"
+     ]
+    },
+    "cardata-prestige": {
+     "title": "Prestige (carData)",
+     "description": "Prestige of Canadian Occupations: 102 rows, 6 columns. From the R package carData.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/carData/Prestige.csv",
+     "tags": [
+      "r",
+      "cardata",
+      "prestige",
+      "occupations",
+      "canada"
+     ]
+    },
+    "cardata-salaries": {
+     "title": "Salaries (carData)",
+     "description": "Salaries for Professors: 397 rows, 6 columns. From the R package carData.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/carData/Salaries.csv",
+     "tags": [
+      "r",
+      "cardata",
+      "salaries",
+      "salaries",
+      "professors"
+     ]
+    },
+    "nycflights13-flights": {
+     "title": "flights (nycflights13)",
+     "description": "Flights data: 336,776 rows, 19 columns. From the R package nycflights13.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/nycflights13/flights.csv",
+     "tags": [
+      "r",
+      "nycflights13",
+      "flights",
+      "flights",
+      "new york",
+      "airlines"
+     ]
+    },
+    "nycflights13-weather": {
+     "title": "weather (nycflights13)",
+     "description": "Hourly weather data: 26,115 rows, 15 columns. From the R package nycflights13.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/nycflights13/weather.csv",
+     "tags": [
+      "r",
+      "nycflights13",
+      "weather",
+      "weather",
+      "new york"
+     ]
+    },
+    "aer-cps1985": {
+     "title": "CPS1985 (AER)",
+     "description": "Determinants of Wages Data (CPS 1985): 534 rows, 11 columns. From the R package AER.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/CPS1985.csv",
+     "tags": [
+      "r",
+      "aer",
+      "cps1985",
+      "wages",
+      "econometrics"
+     ]
+    },
+    "wooldridge-wage1": {
+     "title": "wage1 (wooldridge)",
+     "description": "wage1: 526 rows, 24 columns. From the R package wooldridge.",
+     "url": "https://vincentarelbundock.github.io/Rdatasets/csv/wooldridge/wage1.csv",
+     "tags": [
+      "r",
+      "wooldridge",
+      "wage1",
+      "wages",
+      "econometrics",
+      "wooldridge"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0025",
+   "id": "seaborn-data",
+   "name": "seaborn example datasets",
+   "category": "Classic datasets / Statistics teaching",
+   "type": "file",
+   "auth": "none",
+   "docs": "https://github.com/mwaskom/seaborn-data",
+   "description": "The datasets seaborn.load_dataset() downloads (tips, diamonds, flights, titanic…), pinned to one commit of mwaskom/seaborn-data, which may change or drop sets.",
+   "routes": {
+    "anagrams": {
+     "title": "anagrams",
+     "description": "Anagram-solving scores by attention condition (a psychology experiment).",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/anagrams.csv",
+     "tags": [
+      "seaborn",
+      "anagrams",
+      "psychology",
+      "experiment"
+     ]
+    },
+    "anscombe": {
+     "title": "anscombe",
+     "description": "Anscombe's quartet: four sets with the same statistics and very different plots.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/anscombe.csv",
+     "tags": [
+      "seaborn",
+      "anscombe",
+      "anscombe",
+      "quartet"
+     ]
+    },
+    "attention": {
+     "title": "attention",
+     "description": "Scores in an attention experiment, repeated measures.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/attention.csv",
+     "tags": [
+      "seaborn",
+      "attention",
+      "psychology",
+      "experiment"
+     ]
+    },
+    "brain-networks": {
+     "title": "brain_networks",
+     "description": "fMRI time series of brain networks (several header rows).",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/brain_networks.csv",
+     "tags": [
+      "seaborn",
+      "brain networks",
+      "fmri",
+      "neuroscience"
+     ]
+    },
+    "car-crashes": {
+     "title": "car_crashes",
+     "description": "US car-crash fatalities per billion miles, by state (FiveThirtyEight, 2012).",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/car_crashes.csv",
+     "tags": [
+      "seaborn",
+      "car crashes",
+      "cars",
+      "crashes",
+      "states"
+     ]
+    },
+    "diamonds": {
+     "title": "diamonds",
+     "description": "Price, carat, cut, colour and clarity of about 54,000 diamonds.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/diamonds.csv",
+     "tags": [
+      "seaborn",
+      "diamonds",
+      "diamonds",
+      "prices"
+     ]
+    },
+    "dots": {
+     "title": "dots",
+     "description": "Neuron firing rates in a motion-dots experiment.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/dots.csv",
+     "tags": [
+      "seaborn",
+      "dots",
+      "neuroscience",
+      "experiment"
+     ]
+    },
+    "dowjones": {
+     "title": "dowjones",
+     "description": "The Dow Jones index, monthly.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/dowjones.csv",
+     "tags": [
+      "seaborn",
+      "dowjones",
+      "stocks",
+      "time series"
+     ]
+    },
+    "exercise": {
+     "title": "exercise",
+     "description": "Pulse by diet, kind of exercise and time.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/exercise.csv",
+     "tags": [
+      "seaborn",
+      "exercise",
+      "health",
+      "experiment"
+     ]
+    },
+    "flights": {
+     "title": "flights",
+     "description": "Monthly airline passengers, 1949-1960 (Box & Jenkins).",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/flights.csv",
+     "tags": [
+      "seaborn",
+      "flights",
+      "airline",
+      "time series"
+     ]
+    },
+    "fmri": {
+     "title": "fmri",
+     "description": "fMRI signal by time point, region and event.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/fmri.csv",
+     "tags": [
+      "seaborn",
+      "fmri",
+      "fmri",
+      "neuroscience"
+     ]
+    },
+    "geyser": {
+     "title": "geyser",
+     "description": "Old Faithful eruptions: duration and waiting time.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/geyser.csv",
+     "tags": [
+      "seaborn",
+      "geyser",
+      "old faithful",
+      "geyser"
+     ]
+    },
+    "glue": {
+     "title": "glue",
+     "description": "Scores of NLP models on the GLUE benchmark tasks.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/glue.csv",
+     "tags": [
+      "seaborn",
+      "glue",
+      "nlp",
+      "benchmark"
+     ]
+    },
+    "healthexp": {
+     "title": "healthexp",
+     "description": "Health spending and life expectancy by country over time.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/healthexp.csv",
+     "tags": [
+      "seaborn",
+      "healthexp",
+      "health",
+      "spending",
+      "life expectancy"
+     ]
+    },
+    "iris": {
+     "title": "iris",
+     "description": "Fisher's iris flowers: sepal and petal sizes of three species.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/iris.csv",
+     "tags": [
+      "seaborn",
+      "iris",
+      "iris",
+      "flowers",
+      "fisher"
+     ]
+    },
+    "mpg": {
+     "title": "mpg",
+     "description": "Fuel economy of cars from 1970-1982 (Auto MPG).",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+     "tags": [
+      "seaborn",
+      "mpg",
+      "cars",
+      "mpg",
+      "fuel"
+     ]
+    },
+    "penguins": {
+     "title": "penguins",
+     "description": "Palmer penguins: bill, flipper and body sizes of three species.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+     "tags": [
+      "seaborn",
+      "penguins",
+      "penguins",
+      "palmer"
+     ]
+    },
+    "planets": {
+     "title": "planets",
+     "description": "Exoplanets found through 2014: method, orbital period, mass, distance, year.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/planets.csv",
+     "tags": [
+      "seaborn",
+      "planets",
+      "astronomy",
+      "exoplanets"
+     ]
+    },
+    "seaice": {
+     "title": "seaice",
+     "description": "Daily Arctic sea ice extent.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/seaice.csv",
+     "tags": [
+      "seaborn",
+      "seaice",
+      "climate",
+      "sea ice",
+      "time series"
+     ]
+    },
+    "taxis": {
+     "title": "taxis",
+     "description": "6,433 New York City taxi trips, March 2019.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/taxis.csv",
+     "tags": [
+      "seaborn",
+      "taxis",
+      "taxis",
+      "new york",
+      "transport"
+     ]
+    },
+    "tips": {
+     "title": "tips",
+     "description": "Restaurant tips by bill, sex, smoker, day, time and party size.",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/tips.csv",
+     "tags": [
+      "seaborn",
+      "tips",
+      "tips",
+      "restaurant"
+     ]
+    },
+    "titanic": {
+     "title": "titanic",
+     "description": "Titanic passengers: class, sex, age, fare, and whether they survived (891 rows).",
+     "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/titanic.csv",
+     "tags": [
+      "seaborn",
+      "titanic",
+      "titanic",
+      "survival"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0026",
+   "id": "palmerpenguins",
+   "name": "Palmer penguins",
+   "category": "Classic datasets / Statistics teaching",
+   "type": "file",
+   "auth": "none",
+   "docs": "https://allisonhorst.github.io/palmerpenguins/",
+   "description": "Measurements of 344 Adélie, Chinstrap and Gentoo penguins near Palmer Station, Antarctica (Gorman, Palmer LTER), packaged by Horst, Hill and Gorman. A modern alternative to iris. CC0.",
+   "routes": {
+    "penguins": {
+     "title": "Penguins",
+     "description": "Species, island, bill length and depth, flipper length, body mass, sex, year: 344 rows.",
+     "url": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/v0.1.0/inst/extdata/penguins.csv",
+     "tags": [
+      "penguins",
+      "palmer",
+      "antarctica",
+      "classification"
+     ]
+    },
+    "penguins-raw": {
+     "title": "Penguins (raw)",
+     "description": "The full original data, 17 columns, including stable isotopes.",
+     "url": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/v0.1.0/inst/extdata/penguins_raw.csv",
+     "tags": [
+      "penguins",
+      "palmer",
+      "antarctica",
+      "classification"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0027",
+   "id": "classics",
+   "name": "More classic datasets",
+   "category": "Classic datasets / Machine learning",
+   "type": "file",
+   "auth": "none",
+   "description": "Famous datasets kept elsewhere: the full Titanic list, Gapminder, and the image and text benchmarks (MNIST, Fashion-MNIST, CIFAR, IMDB) as Parquet from Hugging Face.",
+   "routes": {
+    "titanic3": {
+     "title": "Titanic (full passenger list)",
+     "description": "1,309 Titanic passengers with name, class, age, fare, cabin, boat and survival (Thomas Cason; Vanderbilt Biostatistics, Frank Harrell).",
+     "url": "https://hbiostat.org/data/repo/titanic3.csv",
+     "tags": [
+      "titanic",
+      "survival",
+      "passengers"
+     ]
+    },
+    "gapminder": {
+     "title": "Gapminder",
+     "description": "Life expectancy, population and GDP per capita of 142 countries, every five years 1952-2007 (Jenny Bryan's gapminder package).",
+     "url": "https://raw.githubusercontent.com/jennybc/gapminder/391b5a40d3574c3b89d889dd7d72f7f3fdb4a70c/inst/extdata/gapminder.tsv",
+     "tags": [
+      "gapminder",
+      "life expectancy",
+      "gdp",
+      "population",
+      "countries"
+     ]
+    },
+    "mnist": {
+     "title": "MNIST",
+     "description": "70,000 handwritten digits, 28x28 pixels (LeCun, Cortes, Burges). split=train (60,000) or test (10,000).",
+     "url": "https://huggingface.co/api/datasets/ylecun/mnist/parquet/mnist/{split}/0.parquet",
+     "tags": [
+      "mnist",
+      "digits",
+      "handwriting",
+      "images",
+      "machine learning",
+      "benchmark",
+      "parquet"
+     ],
+     "params": {
+      "split": "train"
+     }
+    },
+    "fashion-mnist": {
+     "title": "Fashion-MNIST",
+     "description": "70,000 28x28 images of clothes in 10 classes (Zalando). split=train or test.",
+     "url": "https://huggingface.co/api/datasets/zalando-datasets/fashion_mnist/parquet/fashion_mnist/{split}/0.parquet",
+     "tags": [
+      "fashion mnist",
+      "mnist",
+      "clothes",
+      "images",
+      "machine learning",
+      "benchmark",
+      "parquet"
+     ],
+     "params": {
+      "split": "train"
+     }
+    },
+    "cifar10": {
+     "title": "CIFAR-10",
+     "description": "60,000 32x32 colour images in 10 classes (Krizhevsky). split=train or test.",
+     "url": "https://huggingface.co/api/datasets/uoft-cs/cifar10/parquet/plain_text/{split}/0.parquet",
+     "tags": [
+      "cifar",
+      "cifar10",
+      "images",
+      "machine learning",
+      "benchmark",
+      "parquet"
+     ],
+     "params": {
+      "split": "train"
+     }
+    },
+    "cifar100": {
+     "title": "CIFAR-100",
+     "description": "60,000 32x32 colour images in 100 classes (Krizhevsky). split=train or test.",
+     "url": "https://huggingface.co/api/datasets/uoft-cs/cifar100/parquet/cifar100/{split}/0.parquet",
+     "tags": [
+      "cifar",
+      "cifar100",
+      "images",
+      "machine learning",
+      "benchmark",
+      "parquet"
+     ],
+     "params": {
+      "split": "train"
+     }
+    },
+    "imdb": {
+     "title": "IMDB movie reviews",
+     "description": "50,000 movie reviews labelled positive or negative (Maas et al., Stanford). split=train, test or unsupervised.",
+     "url": "https://huggingface.co/api/datasets/stanfordnlp/imdb/parquet/plain_text/{split}/0.parquet",
+     "tags": [
+      "imdb",
+      "sentiment",
+      "text",
+      "nlp",
+      "reviews",
+      "machine learning",
+      "benchmark",
+      "parquet"
+     ],
+     "params": {
+      "split": "train"
+     }
+    }
+   }
+  },
+  {
+   "code": "PA0028",
+   "id": "yahoo-finance",
+   "name": "Yahoo Finance",
+   "category": "Finance / Markets",
+   "auth": "none",
+   "docs": "https://github.com/ranaroussi/yfinance",
+   "description": "Prices of stocks, ETFs, indexes, currencies and crypto from Yahoo Finance's public chart service, the one yfinance reads. Unofficial: Yahoo can change or block it, and its terms allow personal use only.",
+   "routes": {
+    "search": {
+     "title": "Find a ticker",
+     "description": "Symbols matching a company or fund name, e.g. query=apple.",
+     "url": "https://query1.finance.yahoo.com/v1/finance/search?q={query}&quotesCount=20&newsCount=0",
+     "tags": [
+      "search",
+      "tickers",
+      "symbols",
+      "stocks",
+      "stock",
+      "yfinance",
+      "yahoo",
+      "finance",
+      "markets"
+     ],
+     "records": "quotes"
+    },
+    "history": {
+     "title": "Price history",
+     "description": "Open, high, low, close, adjusted close and volume of one symbol, e.g. symbol=AAPL or ^GSPC or EURUSD=X. range=1mo, 1y, 5y, max…; interval=1d, 1wk, 1mo, or 1h and below for recent ranges.",
+     "url": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range={range}&interval={interval}",
+     "tags": [
+      "prices",
+      "history",
+      "ohlc",
+      "time series",
+      "stocks",
+      "stock",
+      "yfinance",
+      "yahoo",
+      "finance",
+      "markets"
+     ],
+     "params": {
+      "range": "1y",
+      "interval": "1d"
+     },
+     "records": "chart.result.0",
+     "transform": "columns",
+     "transform_keys": [
+      "indicators.quote.0",
+      "indicators.adjclose.0"
+     ],
+     "unix_time": [
+      "timestamp"
+     ]
+    },
+    "dividends": {
+     "title": "Dividends",
+     "description": "Every dividend of one symbol in the range (default: all of them).",
+     "url": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range={range}&interval=1mo&events=div",
+     "tags": [
+      "dividends",
+      "stocks",
+      "stock",
+      "yfinance",
+      "yahoo",
+      "finance",
+      "markets"
+     ],
+     "params": {
+      "range": "max"
+     },
+     "records": "chart.result.0.events.dividends",
+     "transform": "values",
+     "unix_time": [
+      "date"
+     ]
+    },
+    "splits": {
+     "title": "Stock splits",
+     "description": "Every split of one symbol in the range (default: all of them), with its ratio.",
+     "url": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range={range}&interval=1mo&events=splits",
+     "tags": [
+      "splits",
+      "stocks",
+      "stock",
+      "yfinance",
+      "yahoo",
+      "finance",
+      "markets"
+     ],
+     "params": {
+      "range": "max"
+     },
+     "records": "chart.result.0.events.splits",
+     "transform": "values",
+     "unix_time": [
+      "date"
+     ]
+    },
+    "quote": {
+     "title": "Latest price",
+     "description": "The latest price of one symbol, with its currency, exchange, day and 52-week range.",
+     "url": "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1d&interval=1d",
+     "tags": [
+      "quote",
+      "price",
+      "stocks",
+      "stock",
+      "yfinance",
+      "yahoo",
+      "finance",
+      "markets"
+     ],
+     "records": "chart.result.0.meta",
+     "unix_time": [
+      "regularMarketTime",
+      "firstTradeDate"
+     ]
+    }
+   }
+  },
+  {
+   "code": "PA0029",
+   "id": "public-apis",
+   "name": "Public APIs (public-apis)",
+   "category": "Aggregators / API directories",
+   "auth": "none",
+   "docs": "https://github.com/public-apis/public-apis",
+   "description": "The community list of 2,500+ free APIs, read live from github.com/public-apis/public-apis: name, category, description, auth, HTTPS, CORS and link. Browse it by keyword with /publicapis. MIT-licensed list.",
+   "routes": {
+    "all": {
+     "title": "Every API in the list",
+     "description": "The whole public-apis list, one row per API, with its category, auth, HTTPS, CORS and link.",
+     "url": "https://raw.githubusercontent.com/public-apis/public-apis/master/README.md",
+     "transform": "public_apis",
+     "tags": [
+      "apis",
+      "public apis",
+      "public-apis",
+      "free apis",
+      "api list",
+      "directory",
+      "developers",
+      "all",
+      "catalog"
+     ]
+    },
+    "search": {
+     "title": "Search the list",
+     "description": "APIs whose name, category or description has every one of your words, e.g. query=weather or query=\"open data\".",
+     "url": "https://raw.githubusercontent.com/public-apis/public-apis/master/README.md#{query}",
+     "transform": "public_apis",
+     "tags": [
+      "apis",
+      "public apis",
+      "public-apis",
+      "free apis",
+      "api list",
+      "directory",
+      "developers",
+      "search",
+      "find api"
+     ]
+    },
+    "no-auth": {
+     "title": "APIs that need no key",
+     "description": "Only the APIs that need no key or sign-up and are served over HTTPS: ready to call.",
+     "url": "https://raw.githubusercontent.com/public-apis/public-apis/master/README.md",
+     "transform": "public_apis",
+     "params": {
+      "auth": "none",
+      "https": "yes"
+     },
+     "tags": [
+      "apis",
+      "public apis",
+      "public-apis",
+      "free apis",
+      "api list",
+      "directory",
+      "developers",
+      "no auth",
+      "no key",
+      "free",
+      "open",
+      "keyless"
+     ]
+    },
+    "category": {
+     "title": "One category",
+     "description": "The APIs of one category, e.g. category=Weather, Government, Finance or \"Open Data\".",
+     "url": "https://raw.githubusercontent.com/public-apis/public-apis/master/README.md#{category}",
+     "transform": "public_apis",
+     "tags": [
+      "apis",
+      "public apis",
+      "public-apis",
+      "free apis",
+      "api list",
+      "directory",
+      "developers",
+      "category",
+      "government",
+      "weather",
+      "finance",
+      "open data"
+     ]
+    }
+   }
+  }
+ ]
+}

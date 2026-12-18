@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "inJester source pack (*.injester.toml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "sources"
+  ],
+  "properties": {
+    "format": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "homepage": {
+      "type": "string"
+    },
+    "has_license": {
+      "type": "boolean"
+    },
+    "license": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routes"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "base_url": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "auth": {
+            "type": [
+              "string",
+              "object"
+            ]
+          },
+          "key_env": {
+            "type": "string"
+          },
+          "paid": {
+            "type": "boolean"
+          },
+          "docs": {
+            "type": "string"
+          },
+          "fetch_level": {
+            "type": "integer"
+          },
+          "routes": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "params": {
+                  "type": "object"
+                },
+                "records": {
+                  "type": "string"
+                },
+                "paginate": {
+                  "type": "object"
+                },
+                "transform": {
+                  "type": "string"
+                },
+                "transform_keys": {
+                  "type": "array"
+                },
+                "unix_time": {
+                  "type": "array"
+                },
+                "tags": {
+                  "type": "array"
+                },
+                "group": {
+                  "type": "string"
+                },
+                "dataset": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "encoding": {
+                  "type": "string"
+                },
+                "delimiter": {
+                  "type": "string"
+                },
+                "convert": {
+                  "type": "boolean"
+                },
+                "command": {
+                  "type": "string"
+                },
+                "tab": {
+                  "type": "string"
+                },
+                "table": {
+                  "type": "integer"
+                },
+                "match": {
+                  "type": "string"
+                },
+                "wait_for": {
+                  "type": "string"
+                },
+                "auth": {
+                  "type": "object"
+                },
+                "key_env": {
+                  "type": "string"
+                },
+                "fetch_level": {
+                  "type": "integer"
+                },
+                "each": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
